@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${DESENSITIZE_DB_URL:jdbc:mysql://localhost:3308/dynamic_desensitize?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${DESENSITIZE_DB_USERNAME:root}
+    password: ${DESENSITIZE_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: never
+

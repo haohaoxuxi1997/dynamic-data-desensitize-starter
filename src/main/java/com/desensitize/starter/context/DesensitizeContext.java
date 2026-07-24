@@ -1,20 +1,44 @@
 package com.desensitize.starter.context;
 
-public class DesensitizeContext {
+public final class DesensitizeContext {
     private static final ThreadLocal<String> ROLE_CODE_TL = new ThreadLocal<>();
 
-    /** Set current user role */
+    private DesensitizeContext() {
+    }
+
     public static void setRole(String roleCode) {
         ROLE_CODE_TL.set(roleCode);
     }
 
-    /** Get current user role */
     public static String getRole() {
         return ROLE_CODE_TL.get();
     }
 
-    /** Clear the context (to prevent memory leaks). */
     public static void clear() {
         ROLE_CODE_TL.remove();
+    }
+
+    public static Scope open(String roleCode) {
+        setRole(roleCode == null || roleCode.trim().isEmpty() ? "normal" : roleCode.trim());
+        return new Scope();
+    }
+
+    public static boolean isEmpty() {
+        return ROLE_CODE_TL.get() == null;
+    }
+
+    public static final class Scope implements AutoCloseable {
+        private boolean closed;
+
+        private Scope() {
+        }
+
+        @Override
+        public void close() {
+            if (!closed) {
+                clear();
+                closed = true;
+            }
+        }
     }
 }

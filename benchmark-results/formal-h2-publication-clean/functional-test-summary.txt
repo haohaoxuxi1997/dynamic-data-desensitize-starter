@@ -1,0 +1,14 @@
+Command: .\mvnw.cmd test
+Date: 2026-07-24
+Revision: 9b3d39883ff822e2714a3f2ec2cd2596808b2ef6
+
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+
+Suites:
+- BenchmarkEndpointTest: 3
+- ConcurrentRoleIsolationTest: 1
+- DesensitizeContextFilterTest: 1
+- DesensitizeContextTest: 1
+- PolicyReloadIntegrationTest: 2
+- StarterAutoConfigurationTest: 1

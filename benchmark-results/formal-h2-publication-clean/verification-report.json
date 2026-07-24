@@ -1,0 +1,10 @@
+{
+  "resultSet": "formal-h2-publication-clean",
+  "expectedRuns": 120,
+  "verifiedRuns": 120,
+  "aggregateCells": 24,
+  "pairedComparisonCells": 20,
+  "allErrorRatesZero": true,
+  "status": "PASS",
+  "failures": []
+}
